@@ -1,0 +1,6 @@
+{
+  "name": "SMART ATTEND",
+  "description": "Smart school attendance management app for teachers and admins to record daily roll call, manage student rosters, and track attendance analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

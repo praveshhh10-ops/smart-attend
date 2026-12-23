@@ -1,0 +1,31 @@
+ATTENDPRO
+Smart Attendance, Smart School
+ATTENDPRO is a modern and smart Student Attendance Management Application designed to make school attendance simple, fast, accurate, and organized.
+The app helps school administrators and class teachers manage students, organize classes, record daily attendance, and monitor attendance records in one place.
+With its easy-to-use dashboard, teachers can mark students as Present, Absent, Late, or On Leave. They can also view attendance history, track student attendance percentages, generate reports, and receive important notifications.
+ATTENDPRO provides separate Admin and Teacher roles to ensure organized and secure access to school information.
+Key Features
+
+
+Smart Student Management
+
+Class and Section Management
+
+Quick Daily Attendance
+
+Attendance History
+
+Individual Student Profiles
+
+Attendance Reports and Analytics
+
+Admin and Teacher Login
+
+Smart Notifications
+
+Secure Data Management
+
+Easy-to-use Dashboard
+Our Vision
+To make school attendance management smarter, faster, more reliable, and completely organized through digital technology.
+ATTENDPRO – Smart Attendance, Smart School. You can hotlink images from the html

@@ -1,0 +1,80 @@
+<resources>
+    <string name="app_name">SMART ATTEND</string>
+    <string name="brand_wordmark">SMART ATTEND</string>
+    <string name="brand_tagline">Smart Attendance, Smart School</string>
+    <string name="default_school_name">Oakridge High School</string>
+    <string name="version_badge">v2.4</string>
+
+    <string name="welcome_body">Mark daily roll call in seconds, track class trends, and keep parents informed with one unified school platform.</string>
+    <string name="highlight_roll_call_title">One-Tap Roll Call</string>
+    <string name="highlight_roll_call_desc">Duplicate-safe marking with instant audit logs</string>
+    <string name="highlight_insights_title">Real-Time School Insights</string>
+    <string name="highlight_insights_desc">Daily, weekly, and exportable PDF/CSV reports</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="sign_in_hint">Secure Admin &amp; Teacher cloud access powered by Google Sign-In</string>
+
+    <string name="role_teacher">Teacher</string>
+    <string name="role_admin">Admin</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_students">Students</string>
+    <string name="nav_attendance">Attendance</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="todays_overview">Today\'s Overview</string>
+    <string name="badge_live">Live</string>
+    <string name="attendance_rate_label">Attendance Rate</string>
+    <string name="kpi_total_students">Total Students</string>
+    <string name="kpi_total_classes">Total Classes</string>
+    <string name="kpi_present_today">Present Today</string>
+    <string name="kpi_absent_today">Absent Today</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="action_mark_roll">Mark Roll</string>
+    <string name="action_students">Students</string>
+    <string name="action_reports">Reports</string>
+    <string name="weekly_attendance">Weekly Attendance</string>
+    <string name="weekly_subtitle">Mon – Fri percentage trend</string>
+    <string name="recent_activity">Recent Activity</string>
+
+    <string name="students_title">Students</string>
+    <string name="add_student">Add Student</string>
+    <string name="edit_student">Edit Student</string>
+    <string name="save_student">Save Student</string>
+    <string name="search_students_hint">Search by student name or roll number…</string>
+    <string name="empty_students_title">No students match your search</string>
+    <string name="empty_students_desc">Try clearing the filter or add a new student.</string>
+    <string name="delete_student_title">Delete Student?</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+
+    <string name="mark_attendance_title">Mark Attendance</string>
+    <string name="mark_attendance_subtitle">Select class and date to record roll call</string>
+    <string name="label_date">Date</string>
+    <string name="label_class_section">Class &amp; Section</string>
+    <string name="mark_all_present">Mark All Present</string>
+    <string name="save_attendance">Save Attendance</string>
+    <string name="update_attendance_audit">Update Attendance (Audit Logged)</string>
+
+    <string name="reports_title">Reports &amp; Analytics</string>
+    <string name="reports_subtitle">Track attendance trends and export official summaries</string>
+    <string name="period_daily">Daily</string>
+    <string name="period_weekly">Weekly</string>
+    <string name="period_monthly">Monthly</string>
+    <string name="class_wise_attendance">Class-Wise Attendance</string>
+    <string name="export_reports">Export Reports</string>
+    <string name="export_pdf">Export PDF</string>
+    <string name="export_csv">Export CSV</string>
+
+    <string name="notifications_title">Smart Notifications</string>
+    <string name="mark_all_read">Mark all read</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="profile_title">Profile &amp; Workspace</string>
+    <string name="save_profile">Save Changes</string>
+    <string name="reload_sample_data">Reload Demo Roster</string>
+
+    <string name="leaderboard_title">Attendance Leaderboard</string>
+    <string name="leaderboard_subtitle">Students ranked by highest attendance rate</string>
+    <string name="top_leaders">Top Attendance Leaders</string>
+    <string name="view_all">View All</string>
+</resources>

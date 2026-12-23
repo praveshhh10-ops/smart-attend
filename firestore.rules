@@ -1,0 +1,168 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId == userId &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+        data.schoolName is string && data.schoolName.size() >= 1 && data.schoolName.size() <= 100 &&
+        data.workspaceMode in ['TEACHER', 'ADMIN'] &&
+        data.assignedClass is string && data.assignedClass.size() >= 1 && data.assignedClass.size() <= 30 &&
+        data.seeded is bool &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidStudent(data, userId) {
+      return data.userId == userId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        data.roll is string && data.roll.size() >= 1 && data.roll.size() <= 20 &&
+        data.classSection is string && data.classSection.size() >= 1 && data.classSection.size() <= 30 &&
+        data.parentPhone is string && data.parentPhone.size() <= 30 &&
+        (!('parentName' in data) || data.parentName == null || (data.parentName is string && data.parentName.size() <= 100)) &&
+        data.avatarColorIndex is int && data.avatarColorIndex >= 0 && data.avatarColorIndex <= 5 &&
+        data.attendanceRate is int && data.attendanceRate >= 0 && data.attendanceRate <= 100 &&
+        data.presentDays is int && data.presentDays >= 0 && data.presentDays <= 10000 &&
+        data.totalDays is int && data.totalDays >= 0 && data.totalDays <= 10000 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAttendanceRecord(data, userId) {
+      return data.userId == userId &&
+        data.date is string && data.date.size() == 10 && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.classSection is string && data.classSection.size() >= 1 && data.classSection.size() <= 30 &&
+        data.statuses is map && data.statuses.size() <= 200 &&
+        data.presentCount is int && data.presentCount >= 0 && data.presentCount <= 500 &&
+        data.absentCount is int && data.absentCount >= 0 && data.absentCount <= 500 &&
+        data.lateCount is int && data.lateCount >= 0 && data.lateCount <= 500 &&
+        data.leaveCount is int && data.leaveCount >= 0 && data.leaveCount <= 500 &&
+        data.totalCount is int && data.totalCount >= 0 && data.totalCount <= 500 &&
+        data.revisionCount is int && data.revisionCount >= 1 && data.revisionCount <= 1000 &&
+        data.locked is bool &&
+        data.lastEditedBy is string && data.lastEditedBy.size() >= 1 && data.lastEditedBy.size() <= 100 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAuditLog(data, userId) {
+      return data.userId == userId &&
+        data.category in ['ATTENDANCE', 'ALERT', 'ENROLLMENT', 'EXPORT', 'EDIT'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.description is string && data.description.size() >= 1 && data.description.size() <= 300 &&
+        (!('classSection' in data) || data.classSection == null || (data.classSection is string && data.classSection.size() <= 30)) &&
+        data.readFlag is bool &&
+        data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().keys().hasAll(['userId', 'displayName', 'schoolName', 'workspaceMode', 'assignedClass', 'seeded', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'displayName', 'schoolName', 'workspaceMode', 'assignedClass', 'seeded', 'createdAt', 'updatedAt']) &&
+        isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'schoolName', 'workspaceMode', 'assignedClass', 'seeded', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /students/{studentId} {
+        allow get: if isOwner(userId) && isValidId(studentId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(studentId) &&
+          incoming().keys().hasAll(['userId', 'name', 'roll', 'classSection', 'parentPhone', 'avatarColorIndex', 'attendanceRate', 'presentDays', 'totalDays', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'name', 'roll', 'classSection', 'parentPhone', 'parentName', 'avatarColorIndex', 'attendanceRate', 'presentDays', 'totalDays', 'createdAt', 'updatedAt']) &&
+          isValidStudent(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(studentId) &&
+          isValidStudent(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'roll', 'classSection', 'parentPhone', 'parentName', 'avatarColorIndex', 'attendanceRate', 'presentDays', 'totalDays', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(studentId);
+      }
+
+      match /attendance_records/{recordId} {
+        allow get: if isOwner(userId) && isValidId(recordId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(recordId) &&
+          incoming().keys().hasAll(['userId', 'date', 'classSection', 'statuses', 'presentCount', 'absentCount', 'lateCount', 'leaveCount', 'totalCount', 'revisionCount', 'locked', 'lastEditedBy', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'date', 'classSection', 'statuses', 'presentCount', 'absentCount', 'lateCount', 'leaveCount', 'totalCount', 'revisionCount', 'locked', 'lastEditedBy', 'createdAt', 'updatedAt']) &&
+          isValidAttendanceRecord(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(recordId) &&
+          isValidAttendanceRecord(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().date == existing().date &&
+          incoming().classSection == existing().classSection &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['statuses', 'presentCount', 'absentCount', 'lateCount', 'leaveCount', 'totalCount', 'revisionCount', 'locked', 'lastEditedBy', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(recordId);
+      }
+
+      match /audit_logs/{logId} {
+        allow get: if isOwner(userId) && isValidId(logId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(logId) &&
+          incoming().keys().hasAll(['userId', 'category', 'title', 'description', 'readFlag', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'category', 'title', 'description', 'classSection', 'readFlag', 'createdAt']) &&
+          isValidAuditLog(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(logId) &&
+          isValidAuditLog(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().category == existing().category &&
+          incoming().title == existing().title &&
+          incoming().description == existing().description &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['readFlag']);
+
+        allow delete: if isOwner(userId) && isValidId(logId);
+      }
+    }
+  }
+}

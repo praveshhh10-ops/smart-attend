@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATTENDPRO — Mark Attendance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c74e204e9eb36611===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#2457D6',
+        'dark-blue': '#153A8A',
+        'app-bg': '#F5F7FC',
+        'light-primary': '#2457D6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE1FF',
+        'light-on-primary-container': '#00164D',
+        'light-secondary': '#153A8A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00184A',
+        'light-tertiary': '#832F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCD',
+        'light-on-tertiary-container': '#360F00',
+        'light-error': '#BA1830',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD9',
+        'light-on-error-container': '#410008',
+        'light-success': '#006D44',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#C0FFD7',
+        'light-on-success-container': '#002111',
+        'light-warning': '#855300',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDDB8',
+        'light-on-warning-container': '#2A1700',
+        'light-background': '#F5F7FC',
+        'light-on-background': '#191B23',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#E0E1F3',
+        'light-on-surface-variant': '#434654',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF8',
+        'light-surface-container-high': '#E7E7F2',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C3C5D7',
+        'dark-primary': '#B5C4FF',
+        'dark-on-primary': '#00287B',
+        'dark-primary-container': '#2457D6',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#B3C5FF',
+        'dark-on-secondary': '#002A76',
+        'dark-secondary-container': '#1F4292',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FFB597',
+        'dark-on-tertiary': '#591D00',
+        'dark-tertiary-container': '#7E2C00',
+        'dark-on-tertiary-container': '#FFDBCD',
+        'dark-error': '#FFB3B2',
+        'dark-on-error': '#680013',
+        'dark-error-container': '#92001F',
+        'dark-on-error-container': '#FFDAD9',
+        'dark-success': '#62DD9E',
+        'dark-on-success': '#003921',
+        'dark-success-container': '#005232',
+        'dark-on-success-container': '#C0FFD7',
+        'dark-warning': '#FFB95F',
+        'dark-on-warning': '#472A00',
+        'dark-warning-container': '#653E00',
+        'dark-on-warning-container': '#FFDDB8',
+        'dark-background': '#11131A',
+        'dark-on-background': '#E2E1EC',
+        'dark-surface': '#191B23',
+        'dark-on-surface': '#E2E1EC',
+        'dark-surface-variant': '#434654',
+        'dark-on-surface-variant': '#C3C5D7',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434654',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-background flex flex-col relative">
+
+    <!-- Shared Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant/40 px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUhM0Gr0b4Soi-8_IW7Zs2dqXOY08LJfex_0TiRPQs6p_OsPpZvf1RWZnQ6RhNnT35eh-xpfidAoroDQF_66YkYw9o9K5Vj82hMcBrhl-d3svejNLTRD_Rc3aH8mOA-r9lUDsBaTycDiemCvOQKWAqMISzm2UzIMY73Bfhy_9pNQtJs5khxjAeQVqsugZtK2pxhdAp8403EF48CMPQjbZpsTmWshmv5Kr86g6bNzM-2Bc" alt="ATTENDPRO logo" class="w-9 h-9 rounded-sm object-cover" data-stitch-original-src="c00b1d6e5808ffca===../../images/app_logo.jpg">
+        <div>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-secondary block leading-tight">ATTENDPRO</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Oakridge High School</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shield_person</span>
+          <span data-design-text-token="label-sm">Teacher</span>
+        </span>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications, 3 unread" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-error text-light-on-error font-label text-label-sm tabular-nums">3</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-40 flex flex-col gap-gutter-lg">
+
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Mark Attendance</h1>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Select class and date to record roll call</p>
+        </div>
+      </div>
+
+      <!-- Date & Class/Section Selectors -->
+      <section class="bg-light-surface rounded-lg p-gutter-lg shadow-sm border border-light-outline-variant/30 grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Date</span>
+          <input id="attendanceDate" type="date" value="2026-12-23" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant/60 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Class &amp; Section</span>
+          <select id="classSelect" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant/60 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+            <option value="10-A">Grade 10 - A</option>
+            <option value="10-B">Grade 10 - B</option>
+            <option value="9-A">Grade 9 - A</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- Live Counts & Mark All Present -->
+      <section class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs flex-wrap">
+          <span id="countPresent" data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm tabular-nums">P: 5</span>
+          <span id="countAbsent" data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm tabular-nums">A: 1</span>
+          <span id="countLate" data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm tabular-nums">L: 0</span>
+          <span id="countLeave" data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-sm tabular-nums">Lv: 0</span>
+        </div>
+
+        <button id="markAllBtn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-3.5 py-2 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md hover:bg-light-surface-variant transition-colors duration-state-change shrink-0">
+          <span data-design-text-token="label-md">Mark All Present</span>
+        </button>
+      </section>
+
+      <!-- Save Confirmation Banner (Hidden until saved) -->
+      <div id="saveConfirmation" hidden class="bg-light-success-container text-light-on-success-container rounded-lg p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">verified</span>
+        <div class="flex-1">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg">Attendance Saved for Grade 10 - A</p>
+          <p id="auditMessage" data-design-text-token="body-md" class="text-body-md">Duplicate entries locked for 2026-12-23. Any further edits create an audit record.</p>
+        </div>
+      </div>
+
+      <!-- Student Attendance List -->
+      <section id="studentList" class="flex flex-col gap-gutter-md" aria-label="Student attendance list">
+        <!-- Rendered by JS -->
+      </section>
+
+    </main>
+
+    <!-- Sticky Save Action Bar above Bottom Nav -->
+    <div class="fixed bottom-[72px] left-1/2 -translate-x-1/2 w-full max-w-md z-20 px-page-margin py-3 bg-light-background/95 border-t border-light-outline-variant/40">
+      <button id="saveAttendanceBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-secondary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">save</span>
+        <span id="saveBtnText" data-design-text-token="label-lg">Save Attendance</span>
+      </button>
+    </div>
+
+    <!-- Fixed Material Design 3 Bottom Navigation (5 Tabs) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface border-t border-light-outline-variant/50 px-2 py-2 grid grid-cols-5 items-center">
+      <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-4 py-1 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../student-management/StudentManagement.html" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-4 py-1 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Students</span>
+      </a>
+      <a href="../mark-attendance/MarkAttendance.html" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-light-primary">
+        <span class="px-4 py-1 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fact_check</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Attendance</span>
+      </a>
+      <a href="../reports-analytics/ReportsAnalytics.html" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-4 py-1 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Reports</span>
+      </a>
+      <a href="../welcome/Welcome.html" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-4 py-1 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script data-stitch-original-script="b118d10d22613244===../../images/avatar_student_1.jpg|||af0911115e83b6fa===../../images/avatar_student_2.jpg|||daac5ad925af141b===../../images/avatar_student_3.jpg|||af0911115e83b6fa===../../images/avatar_student_2.jpg|||b118d10d22613244===../../images/avatar_student_1.jpg|||daac5ad925af141b===../../images/avatar_student_3.jpg">
+    (function () {
+      var students = [
+        { id: 1, name: 'Aarav Sharma', roll: '101', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrBAkuZ-KqX0ZCZywG6trC0ObQD3d2EOaCOIHd7PP5SlEAQird6gg9fyzEvNLhHjjNGYuih5BOYs939n3XsIFYIsNLXrxY3Y5JaxrsWLuK3jKxE_4QQs7NIeZLZxf6dSrlQ_ulDLBAiSbgEmw_gQfMSoWomwVYA43gDfBjkOxsfzUeH_3sFlIYWmuFo7iSscRcxvQtsCsYx_WtLi9bp20cQa3iPePDE3AeXkn9-y8fMGB94GGlaGvuonkfM', status: 'PRESENT' },
+        { id: 2, name: 'Ananya Verma', roll: '102', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrDl2cHneSuJy1VoW_yAUNA5h-scnJdOJV9f_sS2lOg4lkXYqFJKyVQei0M3ZOP85Kzmb0SaOft0Gmj75Chi-iwJ07f1OTdvHfPRwFH-fKw_hv8dhodVyJ7NliPp0EHoIJ1WWMI5RLNDM3lCi3vLSv5z2FaaJASahFuBoIhctyq_WC6RdJUGxGg1GiW2BRCoZGVxw8SLOIsyNWNNvjxdFXPXUBBT4qi8ZdLlvuQnfp1TJxWR76Jz7nobVpA', status: 'PRESENT' },
+        { id: 3, name: 'Rohan Kulkarni', roll: '103', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrCxTmCGUztaf868oZS-YVdT897XxchU20VmlnWDFuCaoAS9Da8xWw06QG6sx_rUv22t3gJ5WNT6QlolSI6vcrYrRyNWRc_nuNa9RhtV4B5jTyNQPnYgoqsWA0x-TXHlyTz1po4yWceyhW9z244HcsQAab8xO-8iUdzUS4WFDsUt8u4kHUb9ggGSro0bLvDeOoJZWHxsOXwW77cbvAsWfoFFV1Xc2a-CpQ-QVH0vmoSN8DdbbT5UxZMVDXA', status: 'PRESENT' },
+        { id: 4, name: 'Meera Iyer', roll: '104', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrDl2cHneSuJy1VoW_yAUNA5h-scnJdOJV9f_sS2lOg4lkXYqFJKyVQei0M3ZOP85Kzmb0SaOft0Gmj75Chi-iwJ07f1OTdvHfPRwFH-fKw_hv8dhodVyJ7NliPp0EHoIJ1WWMI5RLNDM3lCi3vLSv5z2FaaJASahFuBoIhctyq_WC6RdJUGxGg1GiW2BRCoZGVxw8SLOIsyNWNNvjxdFXPXUBBT4qi8ZdLlvuQnfp1TJxWR76Jz7nobVpA', status: 'ABSENT' },
+        { id: 5, name: 'Kabir Mehta', roll: '105', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrBAkuZ-KqX0ZCZywG6trC0ObQD3d2EOaCOIHd7PP5SlEAQird6gg9fyzEvNLhHjjNGYuih5BOYs939n3XsIFYIsNLXrxY3Y5JaxrsWLuK3jKxE_4QQs7NIeZLZxf6dSrlQ_ulDLBAiSbgEmw_gQfMSoWomwVYA43gDfBjkOxsfzUeH_3sFlIYWmuFo7iSscRcxvQtsCsYx_WtLi9bp20cQa3iPePDE3AeXkn9-y8fMGB94GGlaGvuonkfM', status: 'PRESENT' },
+        { id: 6, name: 'Ishaan Gupta', roll: '106', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrCxTmCGUztaf868oZS-YVdT897XxchU20VmlnWDFuCaoAS9Da8xWw06QG6sx_rUv22t3gJ5WNT6QlolSI6vcrYrRyNWRc_nuNa9RhtV4B5jTyNQPnYgoqsWA0x-TXHlyTz1po4yWceyhW9z244HcsQAab8xO-8iUdzUS4WFDsUt8u4kHUb9ggGSro0bLvDeOoJZWHxsOXwW77cbvAsWfoFFV1Xc2a-CpQ-QVH0vmoSN8DdbbT5UxZMVDXA', status: 'PRESENT' }
+      ];
+      var isSaved = false;
+
+      var listEl = document.getElementById('studentList');
+      var countPresentEl = document.getElementById('countPresent');
+      var countAbsentEl = document.getElementById('countAbsent');
+      var countLateEl = document.getElementById('countLate');
+      var countLeaveEl = document.getElementById('countLeave');
+      var saveBtn = document.getElementById('saveAttendanceBtn');
+      var saveBtnText = document.getElementById('saveBtnText');
+      var saveConfirmation = document.getElementById('saveConfirmation');
+      var markAllBtn = document.getElementById('markAllBtn');
+
+      function updateCounts() {
+        var counts = { PRESENT: 0, ABSENT: 0, LATE: 0, LEAVE: 0 };
+        students.forEach(function (s) { counts[s.status]++; });
+        countPresentEl.textContent = 'P: ' + counts.PRESENT;
+        countAbsentEl.textContent = 'A: ' + counts.ABSENT;
+        countLateEl.textContent = 'L: ' + counts.LATE;
+        countLeaveEl.textContent = 'Lv: ' + counts.LEAVE;
+      }
+
+      function pillClass(active, type) {
+        if (!active) return 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/50';
+        if (type === 'PRESENT') return 'bg-light-success text-light-on-success';
+        if (type === 'ABSENT') return 'bg-light-error text-light-on-error';
+        if (type === 'LATE') return 'bg-light-warning text-light-on-warning';
+        return 'bg-light-secondary text-light-on-secondary';
+      }
+
+      function render() {
+        listEl.innerHTML = '';
+        students.forEach(function (s) {
+          var card = document.createElement('article');
+          card.className = 'bg-light-surface rounded-lg p-gutter-md shadow-sm border border-light-outline-variant/30 flex items-center justify-between gap-gutter-sm';
+          card.innerHTML =
+            '<div class="flex items-center gap-gutter-md min-w-0">' +
+              '<img src="' + s.avatar + '" alt="' + s.name + '" class="w-11 h-11 rounded-full object-cover shrink-0">' +
+              '<div class="min-w-0">' +
+                '<p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">' + s.name + '</p>' +
+                '<p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Roll #' + s.roll + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 shrink-0" role="group" aria-label="Status for ' + s.name + '">' +
+              '<button type="button" data-id="' + s.id + '" data-status="PRESENT" class="status-btn w-9 h-9 rounded-full font-label text-label-sm transition-colors duration-state-change ' + pillClass(s.status === 'PRESENT', 'PRESENT') + '">P</button>' +
+              '<button type="button" data-id="' + s.id + '" data-status="ABSENT" class="status-btn w-9 h-9 rounded-full font-label text-label-sm transition-colors duration-state-change ' + pillClass(s.status === 'ABSENT', 'ABSENT') + '">A</button>' +
+              '<button type="button" data-id="' + s.id + '" data-status="LATE" class="status-btn w-9 h-9 rounded-full font-label text-label-sm transition-colors duration-state-change ' + pillClass(s.status === 'LATE', 'LATE') + '">L</button>' +
+              '<button type="button" data-id="' + s.id + '" data-status="LEAVE" class="status-btn w-9 h-9 rounded-full font-label text-label-sm transition-colors duration-state-change ' + pillClass(s.status === 'LEAVE', 'LEAVE') + '">Lv</button>' +
+            '</div>';
+          listEl.appendChild(card);
+        });
+
+        listEl.querySelectorAll('.status-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = Number(btn.getAttribute('data-id'));
+            var nextStatus = btn.getAttribute('data-status');
+            students.forEach(function (s) {
+              if (s.id === id) s.status = nextStatus;
+            });
+            updateCounts();
+            render();
+          });
+        });
+      }
+
+      markAllBtn.addEventListener('click', function () {
+        students.forEach(function (s) { s.status = 'PRESENT'; });
+        updateCounts();
+        render();
+      });
+
+      saveBtn.addEventListener('click', function () {
+        isSaved = true;
+        saveConfirmation.hidden = false;
+        saveBtnText.textContent = 'Update Attendance (Audit Logged)';
+      });
+
+      updateCounts();
+      render();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,227 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated educator profile and school workspace configuration",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this workspace"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Educator display name"
+        },
+        "schoolName": {
+          "type": "string",
+          "description": "School name shown in the top app bar"
+        },
+        "workspaceMode": {
+          "type": "string",
+          "enum": ["TEACHER", "ADMIN"],
+          "description": "Active dashboard perspective inside the user's workspace"
+        },
+        "assignedClass": {
+          "type": "string",
+          "description": "Primary assigned class section for teacher mode"
+        },
+        "seeded": {
+          "type": "boolean",
+          "description": "Whether initial sample roster has been seeded"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "displayName", "schoolName", "workspaceMode", "assignedClass", "seeded", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Enrolled student in the educator's school roster",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this record"
+        },
+        "name": {
+          "type": "string",
+          "description": "Student full name"
+        },
+        "roll": {
+          "type": "string",
+          "description": "Roll number within the class"
+        },
+        "classSection": {
+          "type": "string",
+          "description": "Class and section label such as 10-A, 10-B, or 9-A"
+        },
+        "parentPhone": {
+          "type": "string",
+          "description": "Guardian contact phone number"
+        },
+        "parentName": {
+          "type": "string",
+          "description": "Optional guardian name"
+        },
+        "avatarColorIndex": {
+          "type": "integer",
+          "description": "Index 0-5 selecting semantic avatar badge tone"
+        },
+        "attendanceRate": {
+          "type": "integer",
+          "description": "Overall attendance percentage 0-100"
+        },
+        "presentDays": {
+          "type": "integer",
+          "description": "Total present or late days recorded"
+        },
+        "totalDays": {
+          "type": "integer",
+          "description": "Total roll call days recorded"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "name", "roll", "classSection", "parentPhone", "avatarColorIndex", "attendanceRate", "presentDays", "totalDays", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Duplicate-safe daily attendance roll call document keyed by classSection_date",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this record"
+        },
+        "date": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD"
+        },
+        "classSection": {
+          "type": "string",
+          "description": "Class and section such as 10-A"
+        },
+        "statuses": {
+          "type": "object",
+          "description": "Map of studentId to PRESENT, ABSENT, LATE, or LEAVE"
+        },
+        "presentCount": {
+          "type": "integer",
+          "description": "Count of present students"
+        },
+        "absentCount": {
+          "type": "integer",
+          "description": "Count of absent students"
+        },
+        "lateCount": {
+          "type": "integer",
+          "description": "Count of late students"
+        },
+        "leaveCount": {
+          "type": "integer",
+          "description": "Count of on-leave students"
+        },
+        "totalCount": {
+          "type": "integer",
+          "description": "Total marked students"
+        },
+        "revisionCount": {
+          "type": "integer",
+          "description": "Number of times this attendance record was saved"
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "Whether initial roll call lock has been established"
+        },
+        "lastEditedBy": {
+          "type": "string",
+          "description": "Educator display name who last saved this record"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "date", "classSection", "statuses", "presentCount", "absentCount", "lateCount", "leaveCount", "totalCount", "revisionCount", "locked", "lastEditedBy", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable activity and notification log for roll call saves, edits, enrollments, and low attendance alerts",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this log entry"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["ATTENDANCE", "ALERT", "ENROLLMENT", "EXPORT", "EDIT"],
+          "description": "Notification/activity category"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short heading for the activity"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed summary line"
+        },
+        "classSection": {
+          "type": "string",
+          "description": "Optional associated class section"
+        },
+        "readFlag": {
+          "type": "boolean",
+          "description": "Whether the notification has been read"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "category", "title", "description", "readFlag", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated educator profile document"
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Students enrolled in the educator's workspace"
+    },
+    "/users/{userId}/attendance_records/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance records keyed by classSection_date"
+    },
+    "/users/{userId}/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Audit logs and smart notifications"
+    }
+  }
+}

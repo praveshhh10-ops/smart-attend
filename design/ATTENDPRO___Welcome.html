@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATTENDPRO — Welcome</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c74e204e9eb36611===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#2457D6',
+        'dark-blue': '#153A8A',
+        'app-bg': '#F5F7FC',
+        'light-primary': '#2457D6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE1FF',
+        'light-on-primary-container': '#00164D',
+        'light-secondary': '#153A8A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00184A',
+        'light-tertiary': '#832F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCD',
+        'light-on-tertiary-container': '#360F00',
+        'light-error': '#BA1830',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD9',
+        'light-on-error-container': '#410008',
+        'light-success': '#006D44',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#C0FFD7',
+        'light-on-success-container': '#002111',
+        'light-warning': '#855300',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDDB8',
+        'light-on-warning-container': '#2A1700',
+        'light-background': '#F5F7FC',
+        'light-on-background': '#191B23',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#E0E1F3',
+        'light-on-surface-variant': '#434654',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF8',
+        'light-surface-container-high': '#E7E7F2',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C3C5D7',
+        'dark-primary': '#B5C4FF',
+        'dark-on-primary': '#00287B',
+        'dark-primary-container': '#2457D6',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#B3C5FF',
+        'dark-on-secondary': '#002A76',
+        'dark-secondary-container': '#1F4292',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FFB597',
+        'dark-on-tertiary': '#591D00',
+        'dark-tertiary-container': '#7E2C00',
+        'dark-on-tertiary-container': '#FFDBCD',
+        'dark-error': '#FFB3B2',
+        'dark-on-error': '#680013',
+        'dark-error-container': '#92001F',
+        'dark-on-error-container': '#FFDAD9',
+        'dark-success': '#62DD9E',
+        'dark-on-success': '#003921',
+        'dark-success-container': '#005232',
+        'dark-on-success-container': '#C0FFD7',
+        'dark-warning': '#FFB95F',
+        'dark-on-warning': '#472A00',
+        'dark-warning-container': '#653E00',
+        'dark-on-warning-container': '#FFDDB8',
+        'dark-background': '#11131A',
+        'dark-on-background': '#E2E1EC',
+        'dark-surface': '#191B23',
+        'dark-on-surface': '#E2E1EC',
+        'dark-surface-variant': '#434654',
+        'dark-on-surface-variant': '#C3C5D7',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434654',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-background flex flex-col justify-between px-page-margin py-gutter-xl">
+
+    <!-- Top Brand Header -->
+    <header class="flex items-center justify-between pt-2">
+      <div class="flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUhM0Gr0b4Soi-8_IW7Zs2dqXOY08LJfex_0TiRPQs6p_OsPpZvf1RWZnQ6RhNnT35eh-xpfidAoroDQF_66YkYw9o9K5Vj82hMcBrhl-d3svejNLTRD_Rc3aH8mOA-r9lUDsBaTycDiemCvOQKWAqMISzm2UzIMY73Bfhy_9pNQtJs5khxjAeQVqsugZtK2pxhdAp8403EF48CMPQjbZpsTmWshmv5Kr86g6bNzM-2Bc" alt="ATTENDPRO app logo" class="w-11 h-11 rounded-md object-cover shadow-sm border border-light-outline-variant/40" data-stitch-original-src="c00b1d6e5808ffca===../../images/app_logo.jpg">
+        <div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-secondary tracking-tight block">ATTENDPRO</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Smart Attendance, Smart School</span>
+        </div>
+      </div>
+      <span data-component-id="badge-version" data-component-type="badge" data-component-variant="status" class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+        <span data-design-text-token="label-sm">v2.4</span>
+      </span>
+    </header>
+
+    <!-- Hero Illustration & Value Proposition -->
+    <main class="flex flex-col gap-gutter-xl my-auto py-gutter-xl">
+      <div class="bg-light-surface rounded-xl p-gutter-md shadow-sm border border-light-outline-variant/30 overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgTz3W6LHbZkrld-F6TezbJT38glyo86NWw4pGgVLJRc6m4amvADDGBm7LaAV1wjfmaH1kbowQ-GhLK6u8jSCwZnZhjkayqGcOanwHRo9C_kCKtfmr6Q-0VNh1WoHLD_VlMfSbwYcNb_b-GxPtgOW4x3vRwYAQhztcivM5-ZC598vyfMjTE7E79hO7lW__BmrZM2XNlrMJGKSe51Z0mRYbLJz6ee1oQI6VVnO6yn8HRNBiDi6WSTD248tYoGoO" alt="Teacher taking digital attendance in a bright modern classroom" class="w-full h-56 object-cover rounded-lg" data-stitch-original-src="6add2cb1a79fd8e1===../../images/welcome_illustration.jpg">
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm text-center px-2">
+        <h1 data-design-text-token="display-md-mobile" class="font-headline text-display-md-mobile text-light-on-surface text-balance">
+          Smart Attendance, Smart School
+        </h1>
+        <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">
+          Mark daily roll call in seconds, track class trends, and keep parents informed with one unified school platform.
+        </p>
+      </div>
+
+      <!-- Key Highlights -->
+      <div class="bg-light-surface rounded-lg p-gutter-lg shadow-sm border border-light-outline-variant/30 flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-9 h-9 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">how_to_reg</span>
+          </span>
+          <div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">One-Tap Roll Call</p>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-balance">Duplicate-safe marking with instant audit logs</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-9 h-9 rounded-md bg-light-success-container text-light-on-success-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+          </span>
+          <div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Real-Time School Insights</p>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Daily, weekly, and exportable PDF/Excel reports</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Primary & Secondary Actions -->
+    <footer class="flex flex-col gap-gutter-md pb-2">
+      <a href="../home-dashboard/HomeDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-secondary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span data-design-text-token="label-lg">Get Started</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+      </a>
+
+      <a href="../home-dashboard/HomeDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span data-design-text-token="label-lg">Login to Existing Account</span>
+      </a>
+    </footer>
+
+  </div>
+
+
+</body></html>
